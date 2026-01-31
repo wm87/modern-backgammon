@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backgammon - Modernes Brettspiel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1><i class="fas fa-dice"></i> BACKGAMMON</h1>
+            <p class="subtitle">Das klassische Brettspiel für zwei Spieler - Nach offiziellen Regeln</p>
+        </header>
+
+        <!-- SPIELER INFO -->
+        <div class="players-row">
+            <div class="player-card" id="player1-info">
+                <div class="player-header">
+                    <div class="player-name">
+                        <span class="player-color-indicator player1-color"></span>
+                        Spieler 1 (Weiß)
+                    </div>
+                    <div class="player-status" id="player1-status">Am Zug</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat-box">
+                        <h3>Im Spiel</h3>
+                        <div class="stat-value" id="player1-board">15</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Bar</h3>
+                        <div class="stat-value" id="player1-bar">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Aus</h3>
+                        <div class="stat-value" id="player1-off">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-card" id="player2-info">
+                <div class="player-header">
+                    <div class="player-name">
+                        <span class="player-color-indicator player2-color"></span>
+                        Spieler 2 (Schwarz)
+                    </div>
+                    <div class="player-status" id="player2-status">Wartet</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat-box">
+                        <h3>Im Spiel</h3>
+                        <div class="stat-value" id="player2-board">15</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Bar</h3>
+                        <div class="stat-value" id="player2-bar">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Aus</h3>
+                        <div class="stat-value" id="player2-off">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPIELFELD -->
+        <section class="board-section">
+            <!-- Linker Rand für ausgespielte schwarze Steine -->
+            <div class="off-board-area left-off-board" id="player2-off-area">
+                <div class="off-board-checkers-container" id="player2-off-checkers"></div>
+            </div>
+
+            <!-- Spielbrett -->
+            <div class="board-container">
+                <!-- Linke Spielhälfte -->
+                <div class="board-half board-left">
+                    <div class="points-container" id="points-left">
+                        <!-- Punkte 13-18 oben -->
+                        <div class="point-row top" id="top-left-points"></div>
+                        <!-- Punkte 7-12 unten -->
+                        <div class="point-row bottom" id="bottom-left-points"></div>
+                    </div>
+                </div>
+
+                <!-- Mittelbereich für geschlagene Steine -->
+                <div class="board-middle" id="bar-area"></div>
+
+                <!-- Rechte Spielhälfte -->
+                <div class="board-half board-right">
+                    <div class="points-container" id="points-right">
+                        <!-- Punkte 19-24 oben -->
+                        <div class="point-row top" id="top-right-points"></div>
+                        <!-- Punkte 1-6 unten -->
+                        <div class="point-row bottom" id="bottom-right-points"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rechter Rand für ausgespielte weiße Steine -->
+            <div class="off-board-area right-off-board" id="player1-off-area">
+                <div class="off-board-checkers-container" id="player1-off-checkers"></div>
+            </div>
+        </section>
+
+        <!-- 3D WÜRFEL -->
+        <div class="dice-container" id="dice-display">
+            <div class="dice-3d" id="dice-left-3d"></div>
+            <div class="dice-3d" id="dice-right-3d"></div>
+        </div>
+
+        <!-- SPIELSTEUERUNG -->
+        <section class="control-section">
+            <h2><i class="fas fa-gamepad"></i> Spielsteuerung</h2>
+            <div id="game-status">Spieler 1 (Weiß) ist am Zug - Würfeln!</div>
+            <div class="controls">
+                <button id="roll-button">
+                    <i class="fas fa-dice"></i> Würfeln
+                </button>
+                <button id="new-game-button">
+                    <i class="fas fa-redo"></i> Neues Spiel
+                </button>
+            </div>
+        </section>
+
+        <!-- SPIELVERLAUF ALS AKKORDEON -->
+        <section class="accordion-section">
+            <button class="accordion-button" id="history-toggle">
+                <span><i class="fas fa-history"></i> Spielverlauf</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content" id="history-content">
+                <div class="game-history" id="game-history">
+                    <div class="history-entry">Willkommen bei Backgammon!</div>
+                    <div class="history-entry">Spieler 1 (Weiß) beginnt das Spiel.</div>
+                    <div class="history-entry">Ziel: Alle eigenen Steine ins Heimfeld bringen (Weiß: 19-24, Schwarz:
+                        1-6) und dann auswürfeln!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPIELSTATISTIKEN ALS AKKORDEON -->
+        <section class="accordion-section">
+            <button class="accordion-button" id="stats-toggle">
+                <span><i class="fas fa-chart-bar"></i> Spielstatistiken</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content" id="stats-content">
+                <div class="stats-section">
+                    <div class="stats-grid">
+                        <div>
+                            <div class="stats-row">
+                                <span class="stats-category">Gesamtzüge:</span>
+                                <span class="stats-value" id="total-moves">0</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Würfe gesamt:</span>
+                                <span class="stats-value" id="total-rolls">0</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Päsche gewürfelt:</span>
+                                <span class="stats-value" id="total-doubles">0</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Schläge (Weiß):</span>
+                                <span class="stats-value" id="player1-hits">0</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="stats-row">
+                                <span class="stats-category">Schläge (Schwarz):</span>
+                                <span class="stats-value" id="player2-hits">0</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Spieldauer:</span>
+                                <span class="stats-value" id="game-duration">0:00</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Züge/Minute:</span>
+                                <span class="stats-value" id="moves-per-minute">0.0</span>
+                            </div>
+                            <div class="stats-row">
+                                <span class="stats-category">Durchschn. Würfel:</span>
+                                <span class="stats-value" id="average-dice">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPIELREGELN -->
+        <section class="accordion-section">
+            <button class="accordion-button" id="rules-toggle">
+                <span><i class="fas fa-book"></i> Spielregeln</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content" id="rules-content">
+                <div class="rules-content">
+                    <div class="rules-section">
+                        <h4>Ziel des Spiels</h4>
+                        <p>Alle 15 eigenen Steine ins <span class="highlight">Heimfeld</span> bringen und dann mit den
+                            Würfelaugen aus dem Spiel würfeln.</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <h4>Spielaufbau</h4>
+                        <ul class="rules-list">
+                            <li><span class="highlight">Spieler 1 (Weiß)</span>: Bewegt von Punkt 1 nach 24 (im
+                                Uhrzeigersinn)</li>
+                            <li><span class="highlight">Spieler 2 (Schwarz)</span>: Bewegt von Punkt 24 nach 1 (gegen
+                                den Uhrzeigersinn)</li>
+                            <li><span class="highlight">Heimfeld Weiß</span>: Punkte 19-24 (oben rechts) - Ausspielen
+                                NACH RECHTS</li>
+                            <li><span class="highlight">Heimfeld Schwarz</span>: Punkte 1-6 (unten rechts) - Ausspielen
+                                NACH RECHTS</li>
+                        </ul>
+                    </div>
+
+                    <div class="rules-section">
+                        <h4>Bewegung der Steine</h4>
+                        <ul class="rules-list">
+                            <li>Maximal 5 Steine pro Dreieck (Punkt) erlaubt</li>
+                            <li>Ziehen mit den gewürfelten Augen</li>
+                            <li>Pasch = 4 Züge mit derselben Augenzahl</li>
+                            <li>Schlagen möglich, wenn nur 1 gegnerischer Stein auf einem Punkt steht</li>
+                            <li>Geschlagene Steine kommen auf die Bar und müssen erst zurück</li>
+                        </ul>
+                    </div>
+
+                    <div class="rules-section">
+                        <h4>Auswürfeln (WICHTIG: Beide spielen nach rechts aus!)</h4>
+                        <ul class="rules-list">
+                            <li>Erst möglich, wenn alle eigenen Steine im Heimfeld sind</li>
+                            <li>Exakte Augenzahl zum Auswürfeln nötig (z.B. 3 für Punkt 3)</li>
+                            <li>Wenn höhere Augenzahl gewürfelt wird: Stein mit der nächsthöheren Punktzahl bewegen</li>
+                            <li>Nur wenn kein Stein mit exakter Augenzahl vorhanden ist, kann man höhere Zahlen nutzen
+                            </li>
+                            <li>Gewinner: Wer zuerst alle 15 Steine ausgewürfelt hat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-dice"></i> BACKGAMMON
+                </div>
+                <div class="footer-links">
+                    <a href="#" id="open-history"><i class="fas fa-history"></i> Verlauf</a>
+                    <a href="#" id="open-stats"><i class="fas fa-chart-bar"></i> Statistiken</a>
+                    <a href="#" id="open-rules"><i class="fas fa-book"></i> Regeln</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Backgammon - Modernes Brettspiel digital erleben!
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
