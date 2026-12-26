@@ -1,0 +1,340 @@
+.scene {
+  position: fixed;
+  inset: 0;
+}
+
+.scene canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(0.75rem, 2.5vw, 2rem);
+}
+
+.header h1 {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+body:not(.is-loading) .loading {
+  display: none;
+}
+
+.is-loading .header-actions,
+.is-loading .main {
+  visibility: hidden;
+}
+
+.header-actions,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dock {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem 2rem;
+  align-items: end;
+  margin-top: auto;
+  padding: 3rem clamp(0.75rem, 2.5vw, 2rem) 1.25rem;
+  background: linear-gradient(transparent, rgb(3 8 13 / 88%) 60%);
+}
+
+.controls {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+}
+
+.status {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  text-align: center;
+  text-shadow: 0 1px 6px #000;
+}
+
+.player {
+  justify-self: start;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--line);
+  transition: border-color 0.3s;
+}
+
+.player--black {
+  justify-self: end;
+}
+
+.player.is-active {
+  border-color: var(--accent);
+}
+
+.player--white {
+  --accent: var(--brass);
+}
+
+.player--black {
+  --accent: var(--ember);
+}
+
+.player h2 {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  font-size: 1.25rem;
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  background: radial-gradient(circle, var(--accent) 28%, var(--stone) 34%);
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+
+.player--white .swatch {
+  --stone: #f4ece0;
+}
+
+.player--black .swatch {
+  --stone: #12161c;
+}
+
+.player dl {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.player dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.player dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.settings label {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+}
+
+.settings select {
+  padding: 0.5rem;
+  background: #16212a;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.settings select:disabled {
+  opacity: 0.5;
+}
+
+.log {
+  max-height: 11rem;
+  margin: 0.5rem 0 0;
+  padding-left: 2rem;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.log:empty::before {
+  color: var(--muted);
+  content: 'Noch keine Züge.';
+}
+
+.stats {
+  width: 100%;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  border-collapse: collapse;
+}
+
+.stats th,
+.stats td {
+  padding: 0.2rem 0;
+  text-align: right;
+}
+
+.stats th:first-child {
+  font-weight: 400;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* In 3D the canvas receives the pointer, the HTML board stays for keyboards. */
+.has-scene {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.has-scene .header,
+.has-scene .main {
+  pointer-events: none;
+}
+
+.has-scene .button {
+  pointer-events: auto;
+}
+
+.has-scene .main {
+  gap: 0;
+}
+
+.has-scene .dock {
+  padding-top: 0.75rem;
+}
+
+/* Free area between header and dock into which the camera fits the board. */
+.has-scene .viewport {
+  flex: 1;
+  min-height: 0;
+}
+
+.has-scene .board-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (width <= 820px) and (height > 480px) {
+  .dock {
+    grid-template-areas: 'white black' 'controls controls';
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .player--white {
+    grid-area: white;
+  }
+
+  .player--black {
+    grid-area: black;
+  }
+
+  .controls {
+    grid-area: controls;
+  }
+}
+
+@media (width <= 820px) {
+  .wide-only {
+    display: none;
+  }
+
+  .player dl {
+    gap: 0.75rem;
+  }
+
+  .player dt {
+    font-size: 0.7rem;
+  }
+
+  .header .button,
+  .actions .button {
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .button--primary {
+    min-width: 7.5rem;
+  }
+}
+
+@media (width <= 420px), (height <= 480px) {
+  .header .button,
+  .actions .button {
+    padding-inline: 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    gap: 0.35rem;
+  }
+
+  .button--primary {
+    min-width: 6rem;
+  }
+
+  .status {
+    font-size: 1.05rem;
+  }
+
+  .player dl {
+    gap: 0.5rem;
+    align-items: end;
+  }
+}
+
+/* Reserves two lines, so that the board does not jump when the text wraps. */
+@media (width <= 420px) {
+  .status {
+    display: grid;
+    place-items: end center;
+    min-height: 2.9em;
+  }
+}
+
+/* Phones in landscape format */
+@media (height <= 480px) {
+  .header {
+    padding-block: 0.4rem;
+  }
+
+  .dock,
+  .has-scene .dock {
+    gap: 0.75rem;
+    padding-block: 0.25rem 0.5rem;
+  }
+
+  .controls {
+    gap: 0.35rem;
+  }
+
+  .player {
+    padding-top: 0.25rem;
+  }
+}

@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --night: #03080d;
+  --panel: #0b131a;
+  --control: rgb(11 19 26 / 82%);
+  --line: rgb(190 220 235 / 24%);
+  --text: #f1f5f7;
+  --muted: #a9bac4;
+  --brass: #e6b566;
+  --brass-dark: #1b1206;
+  --ember: #ff7a2a;
+  --wood: #141b22;
+  --wood-dark: #070a0d;
+  --felt: #18222b;
+  --point-light: #a9c6d4;
+  --point-dark: #9a4526;
+  --display: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text);
+  background: var(--night);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--brass);
+}
+
+.button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.button--primary {
+  min-width: 10rem;
+  padding-block: 0.75rem;
+  font-weight: 700;
+  color: var(--brass-dark);
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+#result-dialog .button[value='new-game'] {
+  color: var(--brass-dark);
+  background: var(--brass);
+}
+
+.button--primary:disabled {
+  color: var(--muted);
+  background: var(--control);
+  border-color: var(--line);
+}
+
+dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.5rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--brass);
+  border-radius: 4px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+dialog h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.6rem;
+}
+
+dialog h3 {
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+}
+
+dialog ul {
+  padding-left: 1.2rem;
+}
+
+dialog li,
+dialog p {
+  margin-bottom: 0.4rem;
+}
+
+dialog form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
